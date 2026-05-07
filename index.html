@@ -33,6 +33,19 @@
         <input type="button" value="Why?" id="giveAnswer">
     </div>
 
+    <br>
+    <br>
+    <hr>
+    <h2>Saved Text</h2>
+    <!--Text box input-->
+    <input type="text" id="textBox" placeholder="Enter Some Text">
+    <br>
+    <!--Save button-->
+    <input type="button" id="saveTextButton" value="Save Text">
+    <!--Where we will be putting the saved text-->
+    <div id="savedTextContainer">
+
+    </div>
 
     <script>
 
@@ -56,7 +69,7 @@
             {
                 //Subtracting the current number by 1
                 currentNumber--
-                numberText.innerHTML = currentNumber
+                numberText.innerHTML = currentNumber 
             }
 
         
@@ -74,6 +87,23 @@
 
         answerButton.addEventListener("click", giveAnswer)
 
+        var textBox = document.querySelector("#textBox")
+        var savedTextContainer = document.querySelector("#savedTextContainer")
+        var saveTextButton = document.querySelector("#saveTextButton")
+
+        function saveTheText()
+        {
+            //Grabbing whatever is inside the text box
+            var text = textBox.value
+
+            //Adding the saved text to the container
+            savedTextContainer.innerHTML += "<p>" + text + "</p>"
+
+            //Reset the text box
+            textBox.value = ""
+        }
+
+        saveTextButton.addEventListener("click", saveTheText)
     </script>
 
 
