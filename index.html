@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 7 | JavaScript?</title>
+</head>
+<body>
+
+    <h1>Week 7 | Electric Boogaloo JavaScript?</h1>
+    <br>
+    <h2>Current Number</h2>
+    <!--Setting up a number we can edit-->
+    <h2 id="number">0</h2>
+    <!--Setting up Buttons!-->
+    <input type="button" id="increment" value="Increment">
+    <input type="button" id="decrement" value="Decrement">
+    <br>
+    <hr>
+    <h2>The Best Joke Ever</h2>
+    <!---->
+    <div id="jokeContainer">
+        <!--setting up the question container-->
+        <div id="theQuestion">
+            <h3>Why should you never tell jokes on the ice?</h3>
+        </div>
+    <!--setting up the answer container-->
+        <div id="theAnswer">
+
+        </div>
+
+        <!--the button that will give me the answer-->
+        <input type="button" value="Why?" id="giveAnswer">
+    </div>
+
+
+    <script>
+
+        //Getting the text for the number
+        var numberText = document.querySelector("#number")
+
+        //Getting the buttons
+        var incrementButton = document.querySelector("#increment")
+        var decrementButton = document.querySelector("#decrement")
+
+        var currentNumber = 0
+
+            function addToNumber()
+            {
+                //Incrementing the current number by 1
+                currentNumber++
+                numberText.innerHTML = currentNumber
+            }
+
+            function subtractFromNumber()
+            {
+                //Subtracting the current number by 1
+                currentNumber--
+                numberText.innerHTML = currentNumber
+            }
+
+        
+        //Setting up the buttons to do something on click
+        incrementButton.addEventListener("click", addToNumber)
+        decrementButton.addEventListener("click",subtractFromNumber)
+
+        var answerContainer = document.querySelector("#theAnswer")
+        var answerButton = document.querySelector("#giveAnswer")
+
+        function giveAnswer()
+        {
+            answerContainer.innerHTML +="<h4>The ice might crack up!</h4>"
+        }
+
+        answerButton.addEventListener("click", giveAnswer)
+
+    </script>
+
+
+    
+</body>
+</html>
